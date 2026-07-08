@@ -12,6 +12,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({extended:true}))
 
+app.get("/",(req,res)=>{
+  res.send("You are on Home page")
+})
+
 app.get("/ui",async(req,res)=>{
   await client.connect();
   const db=client.db(dbName);
