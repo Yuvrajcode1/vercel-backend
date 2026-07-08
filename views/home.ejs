@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+  <form action="/add" method="post">
+    <input style="margin: 10px; padding: 5px; width: 230px;" type="text" name="name" placeholder="Enter name">
+    <br>
+    <input style="margin: 10px; padding: 5px; width: 230px;" type="text" name="age" placeholder="age">
+    <br>
+    <input style="margin: 10px; padding: 5px; width: 230px;" type="text" name="mobile" placeholder="Mobile no">
+    
+    <button>add</button>
+  </form>
+
+  <table border="1" style="text-align: center; margin-top: 30px;">
+    <tr>
+      <th>name</th>
+      <th>age</th>
+      <th>mobile</th>
+      <th>id</th>
+      <th>delete</th>
+      <th>update</th>
+    </tr>
+
+    <% data.forEach((student) => { %>
+    <tr>
+      <td><%= student.name %></td>
+      <td><%= student.age %></td>
+      <td><%= student.mobile %></td>
+      <td><%= student._id %></td>
+      <td><a href="/ui/delete/<%= student._id %>">delete</a></td>
+      <td><a href="/ui/update/<%= student._id %>">update</a></td>
+    </tr>
+    <% }) %>
+  </table>
+
+    <!-- <ul>
+    <% data.forEach((student) => { %>
+        <li><%= student.name %></li>
+        <li><%= student._id%></li>
+         <li><a href="/ui/delete/<%=student._id%>">delete</a></li>
+    <% }) %>
+    </ul> -->
+    </div>
+</body>
+</html>

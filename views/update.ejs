@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h1>update here</h1>
+
+  <form action="/ui/update/<%=data._id %>" method="post">
+    <input style="margin: 10px; padding: 5px; width: 230px;" type="text" name="name" value="<%=data.name%>" placeholder="Enter name">
+    <br>
+    <input style="margin: 10px; padding: 5px; width: 230px;" type="text" name="age" value="<%=data.age%>" placeholder="age">
+    <button>add</button>
+    <h1><%=data._id %></h1>
+  </form>  
+</body>
+</html>

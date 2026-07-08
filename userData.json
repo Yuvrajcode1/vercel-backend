@@ -1,0 +1,26 @@
+ [
+    {
+        "id":"1",
+        "name":"yuvraj",
+        "course":"bca"
+
+    },
+    {
+        "id":"2",
+        "name":"rehan",
+        "course":"bba"
+
+    },
+    {
+        "id":"3",
+        "name":"adarsh",
+        "course":"llb"
+
+    },
+    {
+        "id":"4",
+        "name":"shivam",
+        "course":"bsc"
+
+    }
+]
