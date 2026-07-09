@@ -21,13 +21,30 @@ app.get("/",(req,res)=>{
   res.send("You are on Home page")
 })
 
-app.get("/ui",async(req,res)=>{
-  await client.connect();
-  const db=client.db(dbName);
-  const collection=db.collection("student");
-  const result=await collection.find().toArray();
-  res.send(result)
-})
+
+app.get("/ui", async (req, res) => {
+  try {
+    await client.connect();
+
+    const db = client.db("college");
+    const result = await db.collection("student").find().toArray();
+
+    res.json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      error: err.message
+    });
+  }
+});
+
+// app.get("/ui",async(req,res)=>{
+//   await client.connect();
+//   const db=client.db(dbName);
+//   const collection=db.collection("student");
+//   const result=await collection.find().toArray();
+//   res.send(result)
+// })
 
 app.post("/addData",async(req,res)=>{
   await client.connect();
