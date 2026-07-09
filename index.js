@@ -81,6 +81,14 @@ await client.connect();
   }
 })
 
-  app.listen(process.env.PORT,()=>{
-    console.log(`Server is running on port ${process.env.PORT}`)
-  })  
+const PORT = process.env.PORT || 5100;
+
+if (process.env.VERCEL !== "1") {
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
+
+export default app;
+
+  
