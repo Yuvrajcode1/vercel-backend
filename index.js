@@ -2,8 +2,13 @@
 import express from "express";
 import {MongoClient, ObjectId} from "mongodb";
 import cors from "cors";
+import dotenv from "dotenv";
+dotenv.config();
 
-const uri = "mongodb://localhost:27017"
+// mongodb+srv://yuvrajsingh:<db_password>@cluster0.jiige8f.mongodb.net/?appName=Cluster0
+// const uri = "mongodb://localhost:27017"
+// const uri = "mongodb+srv://yuvrajsingh:yuvraj123@cluster0.jiige8f.mongodb.net/?appName=Cluster0"
+const uri = process.env.MONGO_URI;
 const dbName = "college";
 const client = new MongoClient(uri);
 
@@ -76,22 +81,6 @@ await client.connect();
   }
 })
 
-  app.listen(5100)  
-
-
-
-// import userData from "./userData.json" with {type:'json'}
-// const app=express();
-
-// app.get("/",(req,res)=>{
-//     res.send(userData)
-// });
-
-// app.get("/user/:id",(req,res)=>{
-//     const id=req.params.id;
-//     const filter=userData.filter((data)=>data.name==id)
-//     res.send(filter)
-//     console.log(id)
-// });
-
-// app.listen(5100)
+  app.listen(process.env.PORT,()=>{
+    console.log(`Server is running on port ${process.env.PORT}`)
+  })  
